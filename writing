@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Local preview: recompile Typst on save and serve the site (drafts included).
+#   ./writing            → http://localhost:1313
+#   ./writing --port 8080   (extra arguments go to hugo server)
+set -euo pipefail
+cd "$(dirname "$0")"
+
+# Compile once first so Hugo starts with every post in place.
+python3 scripts/typst.py || echo "writing: fix the Typst errors above; the watcher will pick up your changes."
+
+python3 scripts/typst.py --watch &
+watcher=$!
+trap 'kill "$watcher" 2>/dev/null' EXIT INT TERM
+
+hugo server -D "$@"

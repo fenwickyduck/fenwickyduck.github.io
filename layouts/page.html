@@ -1,0 +1,22 @@
+{{ define "main" }}
+{{- $isPost := eq .Section "writing" }}
+<article>
+  <header class="post-header">
+    <h1>{{ .Title }}</h1>
+    {{- with .Params.subtitle }}<p class="subtitle">{{ . | safeHTML }}</p>{{ end }}
+    {{- if $isPost }}
+    <p class="date"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time></p>
+    {{- end }}
+  </header>
+
+  {{- /* Keep punctuation on the line of the maths before it. */}}
+  {{ .Content | replaceRE `(<math>(?:[^<]|<[^/]|</[^m]|</m[^a])*</math>)([.,;:!?)]+)` `<span class="nobr">${1}${2}</span>` | safeHTML }}
+
+  {{- if and $isPost (or .PrevInSection .NextInSection) }}
+  <nav class="post-nav" aria-label="More posts">
+    {{- with .PrevInSection }}<a class="older" href="{{ .RelPermalink }}"><span>Older</span>{{ .Title }}</a>{{ end }}
+    {{- with .NextInSection }}<a class="newer" href="{{ .RelPermalink }}"><span>Newer</span>{{ .Title }}</a>{{ end }}
+  </nav>
+  {{- end }}
+</article>
+{{ end }}

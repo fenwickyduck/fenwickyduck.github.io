@@ -1,0 +1,6 @@
+[package]
+name = "statements"
+version = "0.1.0"
+entrypoint = "lib.typ"
+authors = ["Seyoon Park"]
+description = "Theorem, lemma, definition, … and proof, shared by my lecture notes and blog."

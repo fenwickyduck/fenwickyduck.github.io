@@ -1,0 +1,6 @@
+{{- if not .IsHome }}
+<header class="site-header">
+  <a class="site-name" href="{{ "/" | relURL }}">{{ site.Title }}</a>
+  <nav aria-label="Site"><a href="{{ "/writing/" | relURL }}"{{ if eq .Section "writing" }}{{ if not .IsPage }} aria-current="page"{{ end }}{{ end }}>Writing</a></nav>
+</header>
+{{- end }}

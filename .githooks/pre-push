@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Refuse any push that would put more than one commit on GitHub.
+# The repo keeps a single root commit; publish with ./publish instead.
+set -euo pipefail
+zero=0000000000000000000000000000000000000000
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ "$local_sha" = "$zero" ] && continue  # deleting a branch is fine
+  count=$(git rev-list --count "$local_sha")
+  if [ "$count" -ne 1 ]; then
+    echo "pre-push: $local_ref has $count commits; this repo keeps exactly one." >&2
+    echo "pre-push: run ./publish to squash and push instead." >&2
+    exit 1
+  fi
+done

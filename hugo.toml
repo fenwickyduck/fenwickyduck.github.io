@@ -1,0 +1,53 @@
+baseURL = "https://fenwickyduck.github.io/"
+locale = "en-GB"
+title = "Seyoon Park"
+copyright = "Seyoon Park"
+
+# Date-only front matter is read in this zone, not UTC.
+timeZone = "Asia/Seoul"
+
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term"]
+
+# Pages are written in Typst and compiled to .build/ by scripts/typst.py.
+ignoreFiles = ['\.typ$']
+
+[module]
+  [[module.mounts]]
+    source = ".build/content"
+    target = "content"
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"
+  [[module.mounts]]
+    source = ".build/assets"
+    target = "assets"
+
+[security]
+  allowContent = ['text/html']
+
+[permalinks]
+  writing = "/writing/:contentbasename/"
+
+[params]
+  author = "Seyoon Park"
+  nameKo = "박세윤"
+  description = "Seyoon Park — computer science at Oxford, writing about cryptography, quantum computation and contest problems."
+
+  # Rendered as "user [at] domain [dot] tld".
+  emailUser = "fenwickyduck"
+  emailDomain = "gmail"
+  emailTLD = "com"
+  github = "https://github.com/fenwickyduck"
+
+[outputs]
+  home = ["HTML", "RSS"]
+  section = ["HTML", "RSS"]
+
+[services]
+  [services.rss]
+    limit = 30
+
+[minify]
+  disableXML = true
+  minifyOutput = true
